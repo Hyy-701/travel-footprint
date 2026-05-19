@@ -23,6 +23,15 @@
   z-index: 0;
 }
 
+/* Sidebar slide-in animation */
+@keyframes slideIn {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+.animate-slide-in {
+  animation: slideIn 0.25s ease-out;
+}
+
 /* Custom scrollbar for the app */
 ::-webkit-scrollbar {
   width: 6px;

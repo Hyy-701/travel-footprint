@@ -12,7 +12,7 @@ export default function PlaceDetail({ record, onClose }: Props) {
   const [refreshKey, setRefreshKey] = useState(0)
 
   return (
-    <div className="fixed inset-y-0 right-0 w-full max-w-md bg-white shadow-xl z-50 flex flex-col">
+    <div className="fixed inset-y-0 right-0 w-full md:max-w-md bg-white shadow-xl z-50 flex flex-col animate-slide-in">
       <div className="flex items-center justify-between p-4 border-b border-gray-100">
         <h2 className="text-lg font-bold text-gray-800">{record.place_name}</h2>
         <button
