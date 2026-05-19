@@ -1,4 +1,7 @@
+import { useState } from 'react'
 import type { TravelRecord } from '../hooks/useTravels'
+import CommentList from './CommentList'
+import CommentForm from './CommentForm'
 
 interface Props {
   record: TravelRecord
@@ -6,6 +9,8 @@ interface Props {
 }
 
 export default function PlaceDetail({ record, onClose }: Props) {
+  const [refreshKey, setRefreshKey] = useState(0)
+
   return (
     <div className="fixed inset-y-0 right-0 w-full max-w-md bg-white shadow-xl z-50 flex flex-col">
       <div className="flex items-center justify-between p-4 border-b border-gray-100">
@@ -39,8 +44,14 @@ export default function PlaceDetail({ record, onClose }: Props) {
         )}
 
         <div className="border-t border-gray-100 pt-4">
-          <h3 className="text-sm font-bold text-gray-700 mb-2">评论</h3>
-          <p className="text-sm text-gray-400">评论功能即将上线</p>
+          <h3 className="text-sm font-bold text-gray-700 mb-3">评论</h3>
+          <div className="mb-3">
+            <CommentForm
+              recordId={record.id}
+              onComment={() => setRefreshKey(k => k + 1)}
+            />
+          </div>
+          <CommentList recordId={record.id} refreshKey={refreshKey} />
         </div>
       </div>
     </div>
