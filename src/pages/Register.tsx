@@ -1,8 +1,10 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 
 export default function Register() {
+  const navigate = useNavigate()
+  const [username, setUsername] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
@@ -13,13 +15,18 @@ export default function Register() {
     setError('')
     setLoading(true)
 
-    const { error } = await supabase.auth.signUp({ email, password })
+    const { error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: { data: { username } },
+    })
+
     if (error) {
       setError(error.message)
+      setLoading(false)
     } else {
-      window.location.href = '/'
+      navigate('/')
     }
-    setLoading(false)
   }
 
   return (
@@ -30,6 +37,16 @@ export default function Register() {
         {error && (
           <div className="bg-red-50 text-red-600 text-sm p-3 rounded-md mb-4">{error}</div>
         )}
+
+        <label className="block text-sm text-gray-600 mb-1">昵称</label>
+        <input
+          type="text"
+          value={username}
+          onChange={e => setUsername(e.target.value)}
+          required
+          className="w-full border border-gray-300 rounded-md px-3 py-2 mb-4 focus:outline-none focus:ring-2 focus:ring-primary-400"
+          placeholder="你的昵称"
+        />
 
         <label className="block text-sm text-gray-600 mb-1">邮箱</label>
         <input

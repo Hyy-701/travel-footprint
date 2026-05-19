@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  const { user, signOut } = useAuth()
+  const { user, profile, signOut } = useAuth()
 
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col">
@@ -21,7 +21,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                   我的足迹
                 </Link>
                 <span className="text-gray-400">|</span>
-                <span className="text-gray-500 text-xs">{user.email}</span>
+                <span className="text-gray-500 text-xs">
+                  {profile?.username ?? user.email}
+                </span>
                 <button
                   onClick={signOut}
                   className="text-gray-500 hover:text-red-500 transition-colors cursor-pointer"
