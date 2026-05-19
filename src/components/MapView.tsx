@@ -1,5 +1,18 @@
+import { useEffect } from 'react'
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet'
 import type { TravelRecord } from '../hooks/useTravels'
+
+function FlyTo({ lat, lng, zoom }: { lat: number; lng: number; zoom: number }) {
+  const map = useMap()
+
+  useEffect(() => {
+    if (lat && lng) {
+      map.flyTo([lat, lng], zoom, { duration: 1.5 })
+    }
+  }, [lat, lng, zoom, map])
+
+  return null
+}
 
 function MapCenter({ center }: { center: [number, number] }) {
   const map = useMap()
@@ -10,10 +23,11 @@ function MapCenter({ center }: { center: [number, number] }) {
 interface Props {
   records: TravelRecord[]
   center: [number, number]
+  flyTo?: { lat: number; lng: number } | null
   onSelect: (record: TravelRecord) => void
 }
 
-export default function MapView({ records, center, onSelect }: Props) {
+export default function MapView({ records, center, flyTo, onSelect }: Props) {
   return (
     <MapContainer
       center={center}
@@ -26,6 +40,7 @@ export default function MapView({ records, center, onSelect }: Props) {
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
       />
       <MapCenter center={center} />
+      {flyTo && <FlyTo lat={flyTo.lat} lng={flyTo.lng} zoom={14} />}
       {records.map(record => (
         <Marker
           key={record.id}

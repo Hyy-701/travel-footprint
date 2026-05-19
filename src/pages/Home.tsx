@@ -2,12 +2,14 @@ import { useState, useEffect } from 'react'
 import { supabase } from '../lib/supabase'
 import MapView from '../components/MapView'
 import PlaceDetail from '../components/PlaceDetail'
+import SearchBox from '../components/SearchBox'
 import type { TravelRecord } from '../hooks/useTravels'
 
 export default function Home() {
   const [records, setRecords] = useState<TravelRecord[]>([])
   const [loading, setLoading] = useState(true)
   const [selected, setSelected] = useState<TravelRecord | null>(null)
+  const [flyTo, setFlyTo] = useState<{ lat: number; lng: number } | null>(null)
 
   useEffect(() => {
     supabase
@@ -33,8 +35,15 @@ export default function Home() {
       <MapView
         records={records}
         center={[20, 0]}
+        flyTo={flyTo}
         onSelect={setSelected}
       />
+
+      <div className="absolute top-4 left-4 z-[500]">
+        <SearchBox
+          onSelect={(result) => setFlyTo({ lat: result.lat, lng: result.lng })}
+        />
+      </div>
 
       {records.length === 0 && (
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white/90 backdrop-blur rounded-xl p-6 shadow-lg text-center pointer-events-none">
